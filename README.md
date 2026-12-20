@@ -19,22 +19,18 @@ This project defines and validates the behavioral logic specification for a 4-in
 • Missing Data Policy: Missing or NaN values are not silently replaced; they are explicitly flagged as ERR_MISSING_INPUT.
 • Constraint Violation Policy: Out-of-range or non-binary values (e.g., 2, -1) are rejected and flagged as ERR_CONSTRAINT_VIOLATION.
 
-4. Condensed Truth Table
+ ## 4. Condensed Truth Table
+
+| reset | enable | input_a | input_b | expected_output | Controller State |
+| --- | --- | --- | --- | --- | --- |
+| 1 | X | X | X | 0 | Reset Active (T09-T16) |
+| 0 | 0 | X | X | 0 | Controller Disabled (T01-T04) |
+| 0 | 1 | 0 | 0 | 0 | Active AND: 0 & 0 = 0 (T05) |
+| 0 | 1 | 0 | 1 | 0 | Active AND: 0 & 1 = 0 (T06) |
+| 0 | 1 | 1 | 0 | 0 | Active AND: 1 & 0 = 0 (T07) |
+| 0 | 1 | 1 | 1 | 1 | Active AND: 1 & 1 = 1 (T08) |
 
 
-reset	enable	input_a	input_b	expected_output	Controller State
-1
-	X	X	X	0	Reset Active (T09–T16)
-0
-	0	X	X	0	Controller Disabled (T01–T04)
-0
-	1	0	0	0	Active AND: 0 & 0 = 0 (T05)
-0
-	1	0	1	0	Active AND: 0 & 1 = 0 (T06)
-0
-	1	1	0	0	Active AND: 1 & 0 = 0 (T07)
-0
-	1	1	1	1	Active AND: 1 & 1 = 1 (T08)
 
 
 5. Limitations
