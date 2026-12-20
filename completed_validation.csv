@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,1,1,pass,"input (0,1,1,1) produced output matching truth tablecase T08"
+T02,Missing or empty input,ERR_MISSING_INPUT,ERR_MISSING_INPUT,pass,"input (0,1,None,1) flagged "
+T03,Constraint violation,ERR_CONSTRAINT_VIOLATION,ERR_CONSTRAINT_VIOLATION,pass,"input(0,1,2,1) rejected per binary({0,1 rule.})"
